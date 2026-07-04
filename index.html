@@ -1,0 +1,1926 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elene | Code & Aesthetics Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Editorial Serif, Minimal Mono & Pinterest Handwriting -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Plus+Jakarta+Sans:wght@200;300;400;600&family=Space+Grotesk:wght@300;400;700&family=Syne:wght@400;700;800&family=Caveat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              syne: ["Syne", "sans-serif"],
+              space: ["Space Grotesk", "sans-serif"],
+              garamond: ["Cormorant Garamond", "serif"],
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              caveat: ["Caveat", "cursive"],
+            },
+            colors: {
+              luxury: {
+                bg: "#fbfaf5", // Linen Sand Base
+                dark: "#111214", // Obsidian Dark
+                accent: "#2b4c3f", // Deep Emerald
+                border: "rgba(17, 18, 20, 0.12)",
+                textMuted: "#66686a",
+                card: "#f4f2ea",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Modern Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fbfaf5;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #111214;
+      }
+
+      body {
+        background-color: #fbfaf5;
+        color: #111214;
+        transition:
+          background-color 0.8s cubic-bezier(0.85, 0, 0.15, 1),
+          color 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        overflow-x: hidden;
+      }
+
+      /* Dark Theme Variables overrides */
+      .theme-dark {
+        background-color: #111214 !important;
+        color: #fbfaf5 !important;
+      }
+      .theme-dark .border-luxury-border {
+        border-color: rgba(251, 250, 245, 0.15) !important;
+      }
+      .theme-dark ::-webkit-scrollbar-track {
+        background: #111214;
+      }
+      .theme-dark ::-webkit-scrollbar-thumb {
+        background: #fbfaf5;
+      }
+      .theme-dark .bg-luxury-card {
+        background-color: #18191b !important;
+      }
+
+      /* 3D Glassmorphic Canvas Backdrop */
+      #canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.85;
+        transition: opacity 1s ease;
+      }
+
+      /* Architectural Grid Blueprint overlay */
+      .blueprint-overlay {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(17, 18, 20, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(17, 18, 20, 0.03) 1px,
+            transparent 1px
+          );
+        background-size: 80px 80px;
+        pointer-events: none;
+      }
+      .theme-dark .blueprint-overlay {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(251, 250, 245, 0.02) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(251, 250, 245, 0.02) 1px,
+            transparent 1px
+          );
+      }
+
+      /* Dynamic Custom Cursor */
+      #custom-cursor {
+        width: 8px;
+        height: 8px;
+        background: #111214;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.2s,
+          height 0.2s,
+          background-color 0.3s;
+      }
+      .theme-dark #custom-cursor {
+        background: #fbfaf5;
+      }
+      #cursor-aura {
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(17, 18, 20, 0.2);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          transform 0.12s cubic-bezier(0.25, 1, 0.5, 1),
+          border-color 0.3s,
+          background-color 0.3s;
+      }
+      .theme-dark #cursor-aura {
+        border-color: rgba(251, 250, 245, 0.25);
+      }
+
+      /* Interactive Portrait Depth Portal */
+      .portrait-portal {
+        position: relative;
+        perspective: 1000px;
+        transform-style: preserve-3d;
+      }
+      .portrait-inner-card {
+        background-color: #0b0c0e;
+        transform-style: preserve-3d;
+        transition: box-shadow 0.5s ease;
+      }
+      .portrait-img-layer {
+        transition:
+          transform 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+          filter 0.6s ease;
+        transform: translateZ(-80px) scale(0.92);
+        filter: grayscale(0.5) contrast(1.1) sepia(0.15) brightness(0.4);
+      }
+      .portrait-inner-card:hover .portrait-img-layer {
+        transform: translateZ(40px) scale(1.05);
+        filter: grayscale(0) contrast(1) sepia(0) brightness(1);
+      }
+
+      /* Holographic Scanline Effect */
+      .portrait-scanline {
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #2d947a,
+          transparent
+        );
+        position: absolute;
+        left: 0;
+        top: -10px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .portrait-inner-card:hover .portrait-scanline {
+        animation: scanSweep 1.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+      }
+      @keyframes scanSweep {
+        0% {
+          top: -10px;
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.8;
+        }
+        85% {
+          opacity: 0.8;
+        }
+        100% {
+          top: 100%;
+          opacity: 0;
+        }
+      }
+
+      /* Drag Blueprint origin dock */
+      .origin-dock {
+        border: 1px dashed rgba(17, 18, 20, 0.15);
+      }
+      .theme-dark .origin-dock {
+        border-color: rgba(251, 250, 245, 0.15);
+      }
+
+      /* Lens Flare Light Leak */
+      .lens-flare {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(
+          circle,
+          rgba(45, 148, 122, 0.18) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        opacity: 0;
+        mix-blend-mode: screen;
+        transition: opacity 0.5s ease;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+      }
+      .portrait-inner-card:hover .lens-flare {
+        opacity: 1;
+      }
+
+      /* SVG wave curtain overlay transition */
+      #transition-curtain {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999999;
+        pointer-events: none;
+      }
+
+      /* iPhone Mockup Custom CSS Styles */
+      .iphone-frame {
+        width: 260px;
+        height: 520px;
+        border: 12px solid #1f2022;
+        border-radius: 44px;
+        background: #000;
+        position: relative;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      .iphone-screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 32px;
+        overflow: hidden;
+        position: relative;
+        background: #000;
+      }
+      .iphone-island {
+        width: 80px;
+        height: 24px;
+        background: #1f2022;
+        border-radius: 12px;
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+      }
+    </style>
+  </head>
+  <body class="antialiased font-sans select-none">
+    <!-- Liquid Transition Curtain (SVG Morphing) -->
+    <svg
+      id="transition-curtain"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+    >
+      <path
+        id="curtain-path"
+        fill="#111214"
+        d="M 0 100 V 100 Q 50 100 100 100 V 100 Z"
+      />
+    </svg>
+
+    <!-- Custom Cursor & Aura -->
+    <div id="custom-cursor" class="hidden md:block"></div>
+    <div id="cursor-aura" class="hidden md:block"></div>
+
+    <!-- 3D Three.js Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Architectural Grid Lines overlay -->
+    <div class="blueprint-overlay fixed inset-0 z-10"></div>
+
+    <!-- Sidebar Coordinates -->
+    <aside
+      class="fixed left-6 bottom-12 z-40 hidden xl:flex flex-col gap-6 text-[10px] font-space tracking-[0.2em] uppercase text-luxury-textMuted select-none"
+    >
+      <div>[ LOC // GLOBAL // REMOTE]</div>
+
+      <div class="flex gap-2 items-center">
+        <span
+          class="w-1.5 h-1.5 rounded-full bg-luxury-accent animate-pulse"
+        ></span>
+        ACTIVE CONSOLE
+      </div>
+    </aside>
+
+    <!-- Header / Nav -->
+    <nav
+      class="fixed top-0 w-full z-40 border-b border-luxury-border bg-luxury-bg/50 backdrop-blur-md transition-colors duration-500"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center"
+      >
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-3">
+          <span class="font-syne font-black text-lg tracking-tighter"
+            >E_LB</span
+          >
+          <span
+            class="text-[9px] font-space tracking-widest text-luxury-accent bg-luxury-accent/10 px-2 py-0.5 border border-luxury-accent/20 rounded-full"
+            >PRO_V</span
+          >
+        </div>
+        <!-- Interactive Nav Links -->
+        <div
+          class="hidden md:flex items-center gap-12 font-space text-[11px] uppercase tracking-widest font-bold"
+        >
+          <a
+            href="#about"
+            class="nav-trigger hover:text-luxury-accent transition duration-300"
+            >01 / Bio</a
+          >
+          <a
+            href="#ugc"
+            class="nav-trigger hover:text-luxury-accent transition duration-300"
+            >02 / UGC Gallery</a
+          >
+          <a
+            href="#rates"
+            class="nav-trigger hover:text-luxury-accent transition duration-300"
+            >03 / Pricing</a
+          >
+          <a
+            href="#engineering"
+            class="nav-trigger hover:text-luxury-accent transition duration-300"
+            >04 / Dev Base</a
+          >
+          <a
+            href="#contact"
+            class="nav-trigger hover:text-luxury-accent transition duration-300"
+            >05 / Call</a
+          >
+        </div>
+        <!-- Theme Tools -->
+        <div class="flex items-center gap-4">
+          <button
+            onclick="toggleTheme()"
+            class="w-10 h-10 rounded-full border border-luxury-border flex items-center justify-center hover:bg-luxury-dark hover:text-luxury-bg transition-all duration-500"
+            title="Switch Atmosphere"
+          >
+            <i class="fas fa-adjust text-xs"></i>
+          </button>
+          <a
+            href="#contact"
+            class="bg-luxury-dark text-luxury-bg px-6 py-2.5 rounded-full font-space text-[10px] uppercase tracking-widest font-bold border border-luxury-dark hover:bg-transparent hover:text-luxury-dark transition-all duration-300 hidden sm:block"
+          >
+            Inquire //
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Workspace Container -->
+    <main class="relative z-20 max-w-7xl mx-auto px-6 pt-32 space-y-40">
+      <!-- Hero Section -->
+      <header
+        id="hero"
+        class="min-h-[85vh] flex flex-col justify-center relative"
+      >
+        <div class="space-y-6">
+          <!-- Top Badge -->
+          <div
+            class="flex items-center gap-4 text-[10px] font-space uppercase tracking-[0.25em] text-luxury-textMuted"
+          >
+            <span>[ INTRODUCING PORTFOLIO ]</span>
+            <span class="w-10 h-[1px] bg-luxury-border"></span>
+            <span>EDITION 2026</span>
+          </div>
+          <!-- Giant Headline -->
+          <h1
+            class="font-syne text-[10vw] md:text-[8vw] lg:text-[7vw] font-black leading-[0.85] uppercase tracking-tighter select-none"
+          >
+            Where Code <br />
+            <span
+              class="text-luxury-accent italic font-garamond font-normal lowercase tracking-normal"
+              >meets</span
+            >
+            <br />
+            Aesthetics.
+          </h1>
+          <!-- Sub Narrative -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 relative">
+            <p
+              class="font-garamond text-2xl md:text-3xl italic text-luxury-textMuted leading-relaxed max-w-md"
+            >
+              Building premium digital spaces and curating high-end visual
+              stories for fitness, tech & luxury brands.
+            </p>
+            <div
+              class="flex flex-col justify-end items-start md:items-end gap-4"
+            >
+              <a
+                href="#ugc"
+                class="flex items-center gap-4 border border-luxury-dark px-8 py-4 rounded-full font-space text-[11px] uppercase tracking-widest font-bold hover:bg-luxury-dark hover:text-luxury-bg transition-all duration-500 group"
+              >
+                Explore Collections
+                <i
+                  class="fas fa-arrow-right text-[10px] group-hover:translate-x-2 transition duration-300"
+                ></i>
+              </a>
+            </div>
+            <!-- Pinterest Handwriting Scribble absolute overlay -->
+            <div
+              class="absolute -top-12 right-24 hidden lg:block transform rotate-12 select-none pointer-events-none"
+            >
+              <span class="font-caveat text-2xl text-luxury-accent"
+                >Discipline looks good on you 🤎</span
+              >
+              <svg
+                class="w-16 h-8 text-luxury-accent/60 mt-1 ml-4"
+                fill="none"
+                viewBox="0 0 100 50"
+              >
+                <path
+                  d="M5,5 Q40,45 95,10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M85,15 L95,10 L90,5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 01 / Profile Section -->
+      <section id="about" class="pt-16 border-t border-luxury-border relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Side: Narrative (col-span-7) -->
+          <div class="lg:col-span-7 space-y-8 pr-0 lg:pr-8">
+            <div class="space-y-4">
+              <span
+                class="text-[10px] font-space uppercase tracking-[0.3em] text-luxury-accent"
+                >[ 01 // THE CREATOR ]</span
+              >
+              <h2
+                class="font-syne text-4xl md:text-5xl font-black uppercase tracking-tight"
+              >
+                ELENE LABARTKAVA
+              </h2>
+              <p
+                class="font-garamond text-xl md:text-2xl italic text-luxury-accent leading-relaxed"
+              >
+                "Discipline is the highest form of self-love. It shapes both the
+                strength in the gym and the logic under the hood."
+              </p>
+            </div>
+
+            <!-- Compact Biography -->
+            <div
+              class="font-sans text-sm text-luxury-textMuted leading-relaxed space-y-4"
+            >
+              <p>
+                Based in the US I build high-converting digital structures and
+                craft visual assets as a
+                <strong>Frontend Developer & UGC Creator</strong>. I don't
+                believe in boundaries; I believe in the powerful synergy of raw
+                code, wellness discipline, and high-fashion aesthetics.
+              </p>
+              <p>
+                Through my training routines and deep-focus study sessions, I am
+                constantly exploring the visual rhythm of architecture,
+                lighting, and movement. This unique intersection allows me to
+                design web spaces and curate media content that resonates with
+                modern, high-value audiences.
+              </p>
+            </div>
+
+            <!-- Creator Core Statistics -->
+            <div
+              class="grid grid-cols-3 gap-6 pt-6 border-t border-luxury-border"
+            >
+              <div>
+                <div class="font-syne text-3xl font-bold">500+</div>
+                <div
+                  class="text-[9px] font-space uppercase tracking-widest text-luxury-textMuted"
+                >
+                  Connections
+                </div>
+              </div>
+              <div>
+                <div class="font-syne text-3xl font-bold">100%</div>
+                <div
+                  class="text-[9px] font-space uppercase tracking-widest text-luxury-textMuted"
+                >
+                  Visual Integrity
+                </div>
+              </div>
+              <div>
+                <div class="font-syne text-3xl font-bold">Active</div>
+                <div
+                  class="text-[9px] font-space uppercase tracking-widest text-luxury-textMuted"
+                >
+                  UGC Portfolio
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex flex-wrap gap-4 pt-4">
+              <a
+                href="https://www.instagram.com/elene.fitugc/"
+                target="_blank"
+                class="flex items-center gap-2 border border-luxury-border px-5 py-2.5 rounded-full font-space text-[10px] uppercase tracking-widest font-bold hover:bg-luxury-accent hover:text-white transition-all duration-300"
+              >
+                <i class="fas fa-link text-xs"></i> INSTAGRAM
+              </a>
+              <a
+                href="https://www.linkedin.com/in/elene-labartkava-867835318/"
+                target="_blank"
+                class="flex items-center gap-2 border border-luxury-border px-5 py-2.5 rounded-full font-space text-[10px] uppercase tracking-widest font-bold hover:bg-luxury-dark hover:text-luxury-bg transition-all duration-300"
+              >
+                <i class="fab fa-linkedin-in text-xs"></i> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: Highly Interactive 3D Draggable Portrait Card (col-span-5) -->
+          <div
+            class="lg:col-span-5 flex flex-col items-center lg:items-end justify-center select-none relative h-[500px]"
+          >
+            <!-- Dash Origin Dock Backdrop -->
+            <div
+              class="origin-dock absolute w-[340px] h-[450px] border border-dashed rounded-2xl flex items-center justify-center pointer-events-none"
+            >
+              <div
+                class="text-[9px] font-space tracking-widest text-luxury-textMuted/45 text-center uppercase leading-relaxed"
+              >
+                [ ORIGIN_DOCK_E_LB ] <br />
+                DRAG PORTRAIT ANYWHERE
+              </div>
+            </div>
+
+            <!-- Real Draggable Card Container -->
+            <div
+              id="drag-portrait-card"
+              class="portrait-portal w-[340px] h-[450px] cursor-grab active:cursor-grabbing z-30 select-none"
+            >
+              <div
+                class="portrait-inner-card w-full h-full rounded-2xl overflow-hidden border border-luxury-dark/10 shadow-2xl relative"
+              >
+                <!-- Internal Interactive Lens Flare -->
+                <div class="lens-flare" id="portrait-lens-flare"></div>
+
+                <!-- Holographic Scanline Sweep -->
+                <div class="portrait-scanline"></div>
+
+                <!-- PORTRAIT IMAGE PLACEHOLDER (Vogue Clean Linen Style) -->
+                <img
+                  id="dom-profile-img"
+                  src=""
+                  alt="Elene Portrait Portfolio"
+                  class="portrait-img-layer w-full h-full object-cover select-none pointer-events-none"
+                />
+
+                <!-- Corner Blueprint Marks -->
+                <div
+                  class="absolute top-4 left-4 text-[8px] font-space text-white/50 tracking-widest bg-black/40 px-2 py-1 rounded border border-white/10"
+                >
+                  [ MOD_01 // SEC_C ]
+                </div>
+                <div
+                  class="absolute bottom-4 right-4 text-[8px] font-space text-white/50 tracking-widest bg-black/40 px-2 py-1 rounded border border-white/10"
+                >
+                  SCALE: 1.0
+                </div>
+              </div>
+            </div>
+
+            <!-- Extra handwriting note pointing to the portrait card -->
+            <div
+              class="absolute -bottom-6 left-8 transform -rotate-6 select-none pointer-events-none hidden sm:block"
+            >
+              <span class="font-caveat text-xl text-luxury-accent"
+                >FOCUS // DISCIPLINE // INNOVATION</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / Curated UGC Expositions (Pinterest / iPhone Showroom Integration) -->
+      <section id="ugc" class="pt-16 border-t border-luxury-border relative">
+        <div class="max-w-full mx-auto">
+          <div class="mb-16">
+            <span
+              class="text-[10px] font-bold text-luxury-accent uppercase tracking-[0.3em]"
+              >02 / EXPOSITIONS</span
+            >
+            <h2
+              class="text-5xl font-syne uppercase tracking-tighter font-extrabold"
+            >
+              UGC & Aesthetic Portfolio
+            </h2>
+            <p
+              class="text-luxury-textMuted text-xs uppercase tracking-wider mt-2"
+            >
+              Hover over the lists to reveal the visual exposures, or tap to
+              play in our virtual device.
+            </p>
+          </div>
+
+          <!-- Showcase Grid combining List and CSS iPhone Mockup -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left: Interactive List (col-span-7) -->
+            <div class="lg:col-span-7 divide-y divide-luxury-border">
+              <!-- List Item 1 -->
+              <div
+                class="reveal-item py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center group cursor-pointer"
+                onclick="activateIphoneScreen('video1')"
+              >
+                <div class="flex items-center gap-6">
+                  <span
+                    class="font-serif text-lg italic text-luxury-textMuted group-hover:text-luxury-accent transition duration-300"
+                    >01 / SILK</span
+                  >
+                  <h3
+                    class="font-syne text-2xl md:text-3xl uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300"
+                  >
+                    ALO YOGA PERFORMANCE
+                  </h3>
+                </div>
+                <span
+                  class="font-space text-[10px] uppercase tracking-widest text-luxury-textMuted group-hover:text-luxury-accent transition mt-2 sm:mt-0"
+                  >[ ALO // CAMPAIGN]</span
+                >
+              </div>
+
+              <!-- List Item 2 -->
+              <div
+                class="reveal-item py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center group cursor-pointer"
+                onclick="activateIphoneScreen('video2')"
+              >
+                <div class="flex items-center gap-6">
+                  <span
+                    class="font-serif text-lg italic text-luxury-textMuted group-hover:text-luxury-accent transition duration-300"
+                    >02 / GLOW</span
+                  >
+                  <h3
+                    class="font-syne text-2xl md:text-3xl uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300"
+                  >
+                    CHOGAN SKINCARE RITUAL
+                  </h3>
+                </div>
+                <span
+                  class="font-space text-[10px] uppercase tracking-widest text-luxury-textMuted group-hover:text-luxury-accent transition mt-2 sm:mt-0"
+                  >[ CHOGAN // UGC ]</span
+                >
+              </div>
+
+              <!-- List Item 3 -->
+              <div
+                class="reveal-item py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center group cursor-pointer"
+                onclick="activateIphoneScreen('video3')"
+              >
+                <div class="flex items-center gap-6">
+                  <span
+                    class="font-serif text-lg italic text-luxury-textMuted group-hover:text-luxury-accent transition duration-300"
+                    >03 / LIFT</span
+                  >
+                  <h3
+                    class="font-syne text-2xl md:text-3xl uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300"
+                  >
+                    GYMSHARK ATHLETIC EDIT
+                  </h3>
+                </div>
+                <span
+                  class="font-space text-[10px] uppercase tracking-widest text-luxury-textMuted group-hover:text-luxury-accent transition mt-2 sm:mt-0"
+                  >[ GYMSHARK // STYLE ]</span
+                >
+              </div>
+
+              <!-- List Item 4 -->
+              <div
+                class="reveal-item py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center group cursor-pointer"
+                onclick="activateIphoneScreen('video4')"
+              >
+                <div class="flex items-center gap-6">
+                  <span
+                    class="font-serif text-lg italic text-luxury-textMuted group-hover:text-luxury-accent transition duration-300"
+                    >04 / RUN</span
+                  >
+                  <h3
+                    class="font-syne text-2xl md:text-3xl uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300"
+                  >
+                    LULULEMON FABRIC FLOW
+                  </h3>
+                </div>
+                <span
+                  class="font-space text-[10px] uppercase tracking-widest text-luxury-textMuted group-hover:text-luxury-accent transition mt-2 sm:mt-0"
+                  >[ LULULEMON // TEXTURE ]</span
+                >
+              </div>
+
+              <!-- List Item 5 -->
+              <div
+                class="reveal-item py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center group cursor-pointer"
+                onclick="activateIphoneScreen('video5')"
+              >
+                <div class="flex items-center gap-6">
+                  <span
+                    class="font-serif text-lg italic text-luxury-textMuted group-hover:text-luxury-accent transition duration-300"
+                    >05 / HEAT</span
+                  >
+                  <h3
+                    class="font-syne text-2xl md:text-3xl uppercase tracking-tight group-hover:translate-x-4 transition-transform duration-300"
+                  >
+                    Post-Workout RECOVERY
+                  </h3>
+                </div>
+                <span
+                  class="font-space text-[10px] uppercase tracking-widest text-luxury-textMuted group-hover:text-luxury-accent transition mt-2 sm:mt-0"
+                  >[ WELLNESS // RECOVERY ]</span
+                >
+              </div>
+            </div>
+
+            <!-- Right: CSS Built Real-time iPhone Showroom Mock (col-span-5) -->
+            <div
+              class="lg:col-span-5 flex flex-col items-center justify-center relative"
+            >
+              <!-- Dynamic handwriting notes pointing to phone -->
+              <div
+                class="absolute -top-10 left-4 transform -rotate-12 select-none pointer-events-none hidden xl:block"
+              >
+                <span class="font-caveat text-xl text-luxury-accent"
+                  >Tap any project on the left to play 📱✨</span
+                >
+              </div>
+
+              <div class="iphone-frame">
+                <div class="iphone-island"></div>
+                <div class="iphone-screen">
+                  <!-- Initially, we show a clean, high-fashion poster cover -->
+                  <img
+                    id="iphone-poster"
+                    src=""
+                    class="w-full h-full object-cover transition duration-500 absolute inset-0 z-10"
+                    alt="Iphone Poster"
+                  />
+                  <video
+                    id="iphone-video-player"
+                    class="w-full h-full object-cover absolute inset-0"
+                    loop
+                    playsinline
+                  ></video>
+                  <div
+                    class="absolute bottom-4 left-4 z-20 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full text-[9px] font-space tracking-widest text-white uppercase"
+                    id="iphone-label"
+                  >
+                    [ Standby ]
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Hover Reveal Video Container (Tracks cursor) -->
+      <div
+        id="floating-reveal-card"
+        class="fixed pointer-events-none z-[9999] w-[220px] h-[340px] rounded-[24px] overflow-hidden opacity-0 border border-luxury-dark/15 shadow-2xl scale-75 transition-all duration-300 ease-out bg-luxury-dark"
+      >
+        <video
+          id="floating-reveal-video"
+          class="w-full h-full object-cover"
+          loop
+          playsinline
+        ></video>
+      </div>
+
+      <!-- 03 / Collab Packages & Pricing -->
+      <section id="rates" class="pt-16 border-t border-luxury-border">
+        <div class="space-y-4 mb-16">
+          <span
+            class="text-[10px] font-space uppercase tracking-[0.3em] text-luxury-accent"
+            >[ 03 // COLLABORATION PACKAGES ]</span
+          >
+          <h2
+            class="font-syne text-4xl md:text-5xl font-black uppercase tracking-tight"
+          >
+            TRANSPARENT COOPERATION
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Package 1 -->
+          <div
+            class="border border-luxury-border p-8 bg-luxury-card/30 backdrop-blur-md rounded-2xl flex flex-col justify-between space-y-8 hover:border-luxury-dark transition-all duration-300"
+          >
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-[10px] font-space text-luxury-textMuted uppercase"
+                  >[ BASIC UGC VIDEO ]</span
+                >
+                <span class="font-syne text-lg font-bold">$150</span>
+              </div>
+              <h3 class="font-syne text-2xl font-black uppercase">
+                1X BESPOKE ASSET
+              </h3>
+              <p
+                class="font-sans text-xs text-luxury-textMuted leading-relaxed"
+              >
+                Perfect for small brands starting their outreach. High-fashion
+                9:16 vertical video including dynamic editing and premium
+                aesthetics matching your brand colors.
+              </p>
+            </div>
+            <ul
+              class="space-y-2 text-[10px] font-space text-luxury-textMuted uppercase tracking-wider"
+            >
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> 1x Finished
+                9:16 video
+              </li>
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> 1x Revision
+                iteration
+              </li>
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> Raw footage
+                option
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="text-center bg-luxury-dark text-luxury-bg py-3.5 rounded-full font-space text-[10px] uppercase tracking-widest font-bold"
+              >Book Package</a
+            >
+          </div>
+
+          <!-- Package 2 -->
+          <div
+            class="border border-luxury-dark/20 p-8 bg-luxury-dark text-luxury-bg rounded-2xl flex flex-col justify-between space-y-8 relative overflow-hidden"
+          >
+            <div
+              class="absolute -right-20 -top-20 w-40 h-40 bg-luxury-accent/30 rounded-full blur-[60px] pointer-events-none"
+            ></div>
+
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] font-space text-luxury-bg/60 uppercase"
+                  >[ POPULAR // RETAINER ]</span
+                >
+                <span class="font-syne text-lg font-bold">$400</span>
+              </div>
+              <h3 class="font-syne text-2xl font-black uppercase">
+                3X BRAND ASSETS
+              </h3>
+              <p class="font-sans text-xs text-luxury-bg/70 leading-relaxed">
+                Recommended for social campaigns. 3 highly optimized vertical
+                videos showing products, gym discipline or skincare routines
+                with deep, high-converting editing.
+              </p>
+            </div>
+            <ul
+              class="space-y-2 text-[10px] font-space text-luxury-bg/75 uppercase tracking-wider"
+            >
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> 3x Finished
+                9:16 videos
+              </li>
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> 2x Revision
+                iterations
+              </li>
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> Custom
+                Scriptwriting
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="text-center bg-luxury-bg text-luxury-dark py-3.5 rounded-full font-space text-[10px] uppercase tracking-widest font-bold"
+              >Book Retainer</a
+            >
+          </div>
+
+          <!-- Package 3 -->
+          <div
+            class="border border-luxury-border p-8 bg-luxury-card/30 backdrop-blur-md rounded-2xl flex flex-col justify-between space-y-8 hover:border-luxury-dark transition-all duration-300"
+          >
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-[10px] font-space text-luxury-textMuted uppercase"
+                  >[ TECH SPECIAL ]</span
+                >
+                <span class="font-syne text-lg font-bold">Custom</span>
+              </div>
+              <h3 class="font-syne text-2xl font-black uppercase">
+                WEB + UGC COMBO
+              </h3>
+              <p
+                class="font-sans text-xs text-luxury-textMuted leading-relaxed"
+              >
+                My unique "Unicorn" service. I will build a dedicated, fully
+                customized responsive Landing Page for your product AND shoot
+                custom UGC video assets for it.
+              </p>
+            </div>
+            <ul
+              class="space-y-2 text-[10px] font-space text-luxury-textMuted uppercase tracking-wider"
+            >
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> Full Custom
+                Landing Page
+              </li>
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> 2x Custom
+                UGC Video Ads
+              </li>
+              <li>
+                <i class="fas fa-check text-luxury-accent mr-2"></i> Complete
+                Deployment
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="text-center bg-luxury-dark text-luxury-bg py-3.5 rounded-full font-space text-[10px] uppercase tracking-widest font-bold"
+              >Inquire Combo</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / Chogan Interactive Atelier -->
+      <section class="pt-16 border-t border-luxury-border relative">
+        <div class="space-y-4 mb-16">
+          <span
+            class="text-[10px] font-space uppercase tracking-[0.3em] text-luxury-accent"
+            >[ 04 // ALGORITMIC DESIGN ]</span
+          >
+          <h2
+            class="font-syne text-4xl md:text-5xl font-black uppercase tracking-tight"
+          >
+            FIND YOUR ESSENTIAL ACCENT
+          </h2>
+        </div>
+
+        <!-- Glassmorphic Scent Atelier interactive terminal -->
+        <div
+          class="border border-luxury-border bg-luxury-card/20 backdrop-blur-md p-8 md:p-12 rounded-3xl max-w-4xl mx-auto relative overflow-hidden"
+        >
+          <div
+            class="absolute -right-32 -bottom-32 w-64 h-64 bg-luxury-accent/10 rounded-full blur-[80px] pointer-events-none"
+          ></div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+            id="atelier-wizard"
+          >
+            <!-- Left: Quest instructions -->
+            <div class="md:col-span-5 space-y-6">
+              <div
+                class="w-12 h-12 rounded-full border border-luxury-dark flex items-center justify-center font-space text-sm font-bold"
+              >
+                [ F ]
+              </div>
+              <h3 class="font-syne text-2xl font-bold uppercase leading-tight">
+                SCENT ANALYSIS SYSTEM
+              </h3>
+              <p
+                class="font-sans text-xs text-luxury-textMuted leading-relaxed"
+              >
+                An analytical tool inspired by Chogan's 30% extract essences.
+                Answer 3 questions, and let my algorithm detect your perfect
+                luxurious Italian fragrance counterpart.
+              </p>
+            </div>
+
+            <!-- Right: Question Selector -->
+            <div
+              class="md:col-span-7 p-6 border border-luxury-border rounded-2xl bg-luxury-bg/50 backdrop-blur-sm space-y-6"
+              id="quest-card"
+            >
+              <div
+                class="flex justify-between items-center text-[9px] font-space text-luxury-textMuted tracking-widest"
+              >
+                <span id="quest-progress">QUESTION 01 // 03</span>
+                <span class="text-luxury-accent">[ MATCH_INIT ]</span>
+              </div>
+
+              <!-- Current Question body -->
+              <div class="space-y-4" id="quest-body">
+                <h4
+                  class="font-syne text-lg font-bold uppercase tracking-tight"
+                  id="quest-title"
+                >
+                  What is your ideal atmosphere?
+                </h4>
+                <div class="grid grid-cols-1 gap-2" id="quest-options">
+                  <!-- Options will render dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 / Frontend Engineering Base -->
+      <section id="engineering" class="pt-16 border-t border-luxury-border">
+        <div class="space-y-4 mb-16">
+          <span
+            class="text-[10px] font-space uppercase tracking-[0.3em] text-luxury-accent"
+            >[ 05 // FRONTEND DEV BASE ]</span
+          >
+          <h2
+            class="font-syne text-4xl md:text-5xl font-black uppercase tracking-tight"
+          >
+            CODE UNDER THE HOOD
+          </h2>
+        </div>
+
+        <!-- List of Projects -->
+        <!-- Project 1 -->
+        <div
+          class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center hover:bg-luxury-card/20 transition-all duration-300 px-4 rounded-xl"
+        >
+          <a
+            href="https://e-commerce-lilac-chi.vercel.app/"
+            target="_blank"
+            class="md:col-span-3 block overflow-hidden rounded-lg"
+          >
+            <img
+              src="./images/PROJECT-1.png"
+              alt="Project 1"
+              class="w-full h-auto hover:scale-105 transition-transform duration-500"
+            />
+          </a>
+          <div
+            class="md:col-span-9 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+          >
+            <span
+              class="md:col-span-1 font-space text-xs text-luxury-textMuted font-bold"
+              >01 //</span
+            >
+            <h3 class="md:col-span-4 font-syne text-xl font-bold uppercase">
+              E-commerce Website
+            </h3>
+            <p class="md:col-span-4 font-sans text-xs text-luxury-textMuted">
+              ...
+            </p>
+            <div
+              class="md:col-span-3 flex justify-start md:justify-end gap-3 ..."
+            >
+              ...
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div
+          class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center hover:bg-luxury-card/20 transition-all duration-300 px-4 rounded-xl"
+        >
+          <a
+            href="https://edge-ai-svul.vercel.app/"
+            target="_blank"
+            class="md:col-span-3 block overflow-hidden rounded-lg"
+          >
+            <img
+              src="./images/PROJECT-2.png"
+              alt="Project 2"
+              class="w-full h-auto hover:scale-105 transition-transform duration-500"
+            />
+          </a>
+          <div
+            class="md:col-span-9 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+          >
+            <span
+              class="md:col-span-1 font-space text-xs text-luxury-textMuted font-bold"
+              >02 //</span
+            >
+            <h3 class="md:col-span-4 font-syne text-xl font-bold uppercase">
+              Edge AI Landing Page
+            </h3>
+            <p class="md:col-span-4 font-sans text-xs text-luxury-textMuted">
+              ...
+            </p>
+            <div
+              class="md:col-span-3 flex justify-start md:justify-end gap-3 ..."
+            >
+              ...
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div
+          class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center hover:bg-luxury-card/20 transition-all duration-300 px-4 rounded-xl"
+        >
+          <a
+            href="https://github.com/ElenLabartkava/Blogy"
+            target="_blank"
+            class="md:col-span-3 block overflow-hidden rounded-lg"
+          >
+            <img
+              src="./images/PROJECT-3.png"
+              alt="Project 3"
+              class="w-full h-auto hover:scale-105 transition-transform duration-500"
+            />
+          </a>
+          <div
+            class="md:col-span-9 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+          >
+            <span
+              class="md:col-span-1 font-space text-xs text-luxury-textMuted font-bold"
+              >03 //</span
+            >
+            <h3 class="md:col-span-4 font-syne text-xl font-bold uppercase">
+              Blog Platform
+            </h3>
+            <p class="md:col-span-4 font-sans text-xs text-luxury-textMuted">
+              ...
+            </p>
+            <div
+              class="md:col-span-3 flex justify-start md:justify-end gap-3 ..."
+            >
+              ...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bespoke Inquiry Form -->
+      <section id="contact" class="pt-16 border-t border-luxury-border pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <span
+              class="text-[10px] font-space uppercase tracking-[0.3em] text-luxury-accent"
+              >[ 06 // PROJECT CALL ]</span
+            >
+            <h2
+              class="font-syne text-4xl md:text-5xl font-black uppercase tracking-tight leading-none"
+            >
+              LET'S BUILD THE VIBE.
+            </h2>
+            <p
+              class="font-sans text-sm text-luxury-textMuted leading-relaxed max-w-sm"
+            >
+              Interested in elevating your product with organic UGC vertical
+              assets, high-class aesthetics, or dynamic web systems? Drop me a
+              line directly.
+            </p>
+            <div
+              class="font-space text-[10px] uppercase tracking-wider space-y-2 text-luxury-textMuted"
+            >
+              <div>[ EMAIL ] // elene.work@email.com</div>
+              <div>[ REACTION TIME ] // WITHIN 24 HOURS</div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div
+            class="lg:col-span-7 border border-luxury-border p-8 md:p-12 rounded-3xl bg-luxury-card/20 backdrop-blur-md relative overflow-hidden"
+          >
+            <form
+              action="https://formspree.io/f/mjgqjqqg"
+              method="POST"
+              class="space-y-8 relative z-20"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label
+                    class="font-space text-[9px] uppercase tracking-widest text-luxury-textMuted"
+                    >Your name / Brand</label
+                  >
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    class="w-full bg-transparent border-b border-luxury-border py-2 text-sm font-space focus:outline-none focus:border-luxury-accent transition-all"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <label
+                    class="font-space text-[9px] uppercase tracking-widest text-luxury-textMuted"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full bg-transparent border-b border-luxury-border py-2 text-sm font-space focus:outline-none focus:border-luxury-accent transition-all"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label
+                  class="font-space text-[9px] uppercase tracking-widest text-luxury-textMuted"
+                  >Select Service of Interest</label
+                >
+                <select
+                  name="service"
+                  class="w-full bg-transparent border-b border-luxury-border py-2 text-sm font-space focus:outline-none focus:border-luxury-accent transition-all"
+                >
+                  <option value="ugc-standard" class="text-black">
+                    1x Bespoke UGC Video ($150)
+                  </option>
+                  <option value="ugc-retainer" class="text-black">
+                    3x Brand Assets Retainer ($400)
+                  </option>
+                  <option value="web-combo" class="text-black">
+                    Web + UGC Combo (Custom)
+                  </option>
+                  <option value="chogan" class="text-black">
+                    Chogan Fragrance Partnership
+                  </option>
+                </select>
+              </div>
+
+              <div class="space-y-2">
+                <label
+                  class="font-space text-[9px] uppercase tracking-widest text-luxury-textMuted"
+                  >Project Description / Brief</label
+                >
+                <textarea
+                  name="message"
+                  rows="3"
+                  required
+                  class="w-full bg-transparent border-b border-luxury-border py-2 text-sm font-sans focus:outline-none focus:border-luxury-accent transition-all"
+                  placeholder="Tell me about your product aesthetic..."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-luxury-dark text-luxury-bg py-4 rounded-full font-space text-[10px] uppercase tracking-widest font-bold border border-luxury-dark hover:bg-transparent hover:text-luxury-dark transition-all duration-300"
+              >
+                Submit Inquiry //
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-luxury-border py-12 relative z-20">
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] font-space text-luxury-textMuted tracking-wider uppercase"
+      >
+        <div>© 2026 ELENE. ALL DIGITAL INTEGRITY RESERVED.</div>
+        <div class="flex gap-6">
+          <a
+            href="https://www.instagram.com/elene.fitugc/"
+            target="_blank"
+            class="hover:text-luxury-accent transition"
+            >INSTAGRAM</a
+          >
+          <a
+            href="https://www.linkedin.com/in/elene-labartkava-867835318/"
+            target="_blank"
+            class="hover:text-luxury-accent transition"
+            >LINKEDIN</a
+          >
+          <a
+            href="https://github.com/ElenLabartkava"
+            target="_blank"
+            class="hover:text-luxury-accent transition"
+            >GITHUB</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Message notification system -->
+    <div
+      id="notification-box"
+      class="fixed bottom-6 right-6 z-[999999] border border-luxury-dark/25 bg-luxury-bg/95 p-6 rounded-2xl max-w-sm shadow-2xl translate-y-24 opacity-0 pointer-events-none transition-all duration-500"
+    >
+      <div class="flex items-start gap-4">
+        <div
+          class="w-8 h-8 rounded-full bg-luxury-accent/10 border border-luxury-accent text-luxury-accent flex items-center justify-center font-space text-xs"
+        >
+          !
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-syne text-sm font-bold uppercase" id="notif-title">
+            Notification
+          </h4>
+          <p class="font-sans text-xs text-luxury-textMuted" id="notif-desc">
+            Message received successfully.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- External Interactive libraries (Three.js & GSAP) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+      // ==========================================
+      // ⚙️ ELENE'S EASY-SWAP PORTFOLIO CONFIGURATOR
+      // ==========================================
+      const ELENE_CONFIG = {
+        // ჩასვი შენი პროფილის რეალური ფოტოს სახელი (მაგ. 'img/elene_profile.jpg')
+        profileImage: "./images/myportfolio.png",
+
+        // ჩაწერე შენი ვიდეოების სწორი ლოკალური გზები (რომელიც Rename გაუკეთე .mp4-ზე)
+        videos: {
+          video1: "video/Alo.mp4", // Run
+          video2: "video/chogan.mp4", // Glow
+          video3: "video/gymshark.mp4", // Lift
+          video4: "video/lululemon.mp4", // Silk
+          video5: "video/souna.mp4", // Heat
+        },
+
+        // თითოეული ვიდეოს ქავერ ფოტო (პინტერესტის სუფთა ესთეტიკა)
+        covers: {
+          cover1: "images/aloPhoto.jpeg",
+          cover2: "images/chogan.jpeg",
+          cover3: "images/gymsharkphoto.png",
+          cover4: "images/lululemonPhoto.jpeg",
+          cover5: "images/sauna.gif",
+        },
+      };
+
+      // Initialize Dynamic Config Bindings on DOM load
+      document.getElementById("dom-profile-img").src =
+        ELENE_CONFIG.profileImage;
+      document.getElementById("iphone-poster").src = ELENE_CONFIG.covers.cover1;
+
+      // Apply dynamically configured paths to our hover reveal triggers
+      const revealItemsList = document.querySelectorAll(".reveal-item");
+      revealItemsList[0].setAttribute("data-video", ELENE_CONFIG.videos.video1);
+      revealItemsList[1].setAttribute("data-video", ELENE_CONFIG.videos.video2);
+      revealItemsList[2].setAttribute("data-video", ELENE_CONFIG.videos.video3);
+      revealItemsList[3].setAttribute("data-video", ELENE_CONFIG.videos.video4);
+      revealItemsList[4].setAttribute("data-video", ELENE_CONFIG.videos.video5);
+
+      // ==========================================
+      // 📱 INTERACTIVE IPHONE SHOWROOM CONTROLLER
+      // ==========================================
+      const iphonePlayer = document.getElementById("iphone-video-player");
+      const iphonePoster = document.getElementById("iphone-poster");
+      const iphoneLabel = document.getElementById("iphone-label");
+
+      function activateIphoneScreen(videoKey) {
+        const videoSrc = ELENE_CONFIG.videos[videoKey];
+        const coverSrc =
+          ELENE_CONFIG.covers[videoKey.replace("video", "cover")];
+        const labelMap = {
+          video1: "[ ALO CAMPAIGN ]",
+          video2: "[ CHOGAN UGC ]",
+          video3: "[ GYMSHARK STYLE ]",
+          video4: "[ LULULEMON TEXTURE ]",
+          video5: "[ WELLNESS RECOVERY ]",
+        };
+
+        // Transition Poster and Play Video
+        gsap.to(iphonePoster, {
+          opacity: 0,
+          duration: 0.3,
+          onComplete: () => {
+            iphonePlayer.src = videoSrc;
+            iphonePlayer
+              .play()
+              .catch((e) =>
+                console.log("Standard interaction prevent override"),
+              );
+            iphoneLabel.textContent = labelMap[videoKey];
+          },
+        });
+      }
+
+      // Initialize with default video playing inside mockup on click
+      activateIphoneScreen("video1");
+
+      // ==========================================
+      // GSAP & THREE.JS INTERACTIVE SYSTEM CORE
+      // ==========================================
+      gsap.registerPlugin(ScrollTrigger);
+      let currentTheme = "sand";
+
+      // Dynamic Custom Cursor Logic
+      const cursor = document.getElementById("custom-cursor");
+      const cursorAura = document.getElementById("cursor-aura");
+
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+
+        gsap.to(cursorAura, {
+          x: e.clientX,
+          y: e.clientY,
+          duration: 0.15,
+          ease: "power2.out",
+        });
+      });
+
+      // Hover expand cursor states
+      const hoverTargets = document.querySelectorAll(
+        "a, button, select, input, textarea, .reveal-item, #drag-portrait-card",
+      );
+      hoverTargets.forEach((target) => {
+        target.addEventListener("mouseenter", () => {
+          cursor.style.width = "24px";
+          cursor.style.height = "24px";
+          cursor.style.backgroundColor = "rgba(45,148,122,0.4)";
+          cursorAura.style.borderColor = "#2d947a";
+        });
+        target.addEventListener("mouseleave", () => {
+          cursor.style.width = "8px";
+          cursor.style.height = "8px";
+          cursor.style.backgroundColor =
+            currentTheme === "sand" ? "#111214" : "#fbfaf5";
+          cursorAura.style.borderColor =
+            currentTheme === "sand"
+              ? "rgba(17, 18, 20, 0.2)"
+              : "rgba(251, 250, 245, 0.25)";
+        });
+      });
+
+      // Atmosphere Toggle Function
+      function toggleTheme() {
+        const body = document.body;
+        if (currentTheme === "sand") {
+          body.classList.add("theme-dark");
+          currentTheme = "obsidian";
+          cursor.style.backgroundColor = "#fbfaf5";
+          cursorAura.style.borderColor = "rgba(251, 250, 245, 0.25)";
+          if (meshMaterial) {
+            gsap.to(meshMaterial.uniforms.uColor, {
+              value: new THREE.Color("#d4af37"), // Pure Gold
+              duration: 1,
+            });
+          }
+        } else {
+          body.classList.remove("theme-dark");
+          currentTheme = "sand";
+          cursor.style.backgroundColor = "#111214";
+          cursorAura.style.borderColor = "rgba(17, 18, 20, 0.2)";
+          if (meshMaterial) {
+            gsap.to(meshMaterial.uniforms.uColor, {
+              value: new THREE.Color("#2d947a"), // Emerald Green
+              duration: 1,
+            });
+          }
+        }
+      }
+
+      // SVG Path wave curtain transition animation triggers
+      const curtainPath = document.getElementById("curtain-path");
+      const navTriggers = document.querySelectorAll(".nav-trigger");
+
+      navTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetId = trigger.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          gsap
+            .timeline()
+            .to(curtainPath, {
+              duration: 0.5,
+              attr: { d: "M 0 100 Q 50 0 100 100 V 0 Z" },
+              ease: "power2.inOut",
+            })
+            .to(curtainPath, {
+              duration: 0.4,
+              attr: { d: "M 0 0 Q 50 0 100 0 V 0 Z" },
+              ease: "power2.out",
+              onComplete: () => {
+                targetElement.scrollIntoView({ behavior: "smooth" });
+              },
+            })
+            .set(curtainPath, {
+              attr: { d: "M 0 100 V 100 Q 50 100 100 100 V 100 Z" },
+            });
+        });
+      });
+
+      // Volumetric 3D Torus Glass Shader
+      let scene, camera, renderer, crystalMesh, meshMaterial;
+      const container = document.getElementById("canvas-container");
+
+      function init3D() {
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(
+          45,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          100,
+        );
+        camera.position.z = 8;
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const geometry = new THREE.TorusKnotGeometry(1.6, 0.48, 120, 16);
+
+        meshMaterial = new THREE.ShaderMaterial({
+          vertexShader: `
+                    uniform float uTime;
+                    varying vec3 vNormal;
+                    varying vec3 vViewPosition;
+                    void main() {
+                        vNormal = normalize(normalMatrix * normal);
+                        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                        vViewPosition = -mvPosition.xyz;
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+          fragmentShader: `
+                    varying vec3 vNormal;
+                    varying vec3 vViewPosition;
+                    uniform vec3 uColor;
+                    void main() {
+                        vec3 normal = normalize(vNormal);
+                        vec3 viewDir = normalize(vViewPosition);
+                        float fresnel = pow(1.0 - dot(normal, viewDir), 3.0);
+                        vec3 finalColor = mix(uColor * 0.12, vec3(1.0), fresnel);
+                        gl_FragColor = vec4(finalColor, fresnel + 0.1);
+                    }
+                `,
+          uniforms: {
+            uTime: { value: 0 },
+            uColor: { value: new THREE.Color("#2d947a") },
+          },
+          transparent: true,
+          side: THREE.DoubleSide,
+        });
+
+        crystalMesh = new THREE.Mesh(geometry, meshMaterial);
+        scene.add(crystalMesh);
+
+        animate3D();
+      }
+
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+
+        const time = performance.now() * 0.001;
+        meshMaterial.uniforms.uTime.value = time;
+
+        crystalMesh.rotation.y = time * 0.18;
+        crystalMesh.rotation.x = time * 0.12;
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("resize", () => {
+        if (camera && renderer) {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+      });
+
+      window.onload = function () {
+        init3D();
+      };
+
+      let mouseX = 0,
+        mouseY = 0;
+      document.addEventListener("mousemove", (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+        if (crystalMesh) {
+          gsap.to(crystalMesh.rotation, {
+            z: mouseX * 0.5,
+            duration: 1,
+          });
+        }
+      });
+
+      // Interactive Lens Flare follow inside portrait card
+      const portraitCard = document.querySelector(".portrait-inner-card");
+      const lensFlare = document.getElementById("portrait-lens-flare");
+
+      portraitCard.addEventListener("mousemove", (e) => {
+        const rect = portraitCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        lensFlare.style.left = x + "px";
+        lensFlare.style.top = y + "px";
+      });
+
+      // INERTIA DRAGGABLE PORTRAIT CARD WITH 3D VELOCITY TILT
+      const draggableCard = document.getElementById("drag-portrait-card");
+      let isDragging = false;
+      let startX = 0,
+        startY = 0;
+      let cardX = 0,
+        cardY = 0;
+      let velX = 0,
+        velY = 0;
+      let lastX = 0,
+        lastY = 0;
+
+      draggableCard.addEventListener("mousedown", startDrag);
+      draggableCard.addEventListener("touchstart", startDrag, {
+        passive: true,
+      });
+
+      function startDrag(e) {
+        isDragging = true;
+        draggableCard.style.transition = "none";
+        draggableCard.style.zIndex = "50";
+
+        const clientX = e.clientX || e.touches[0].clientX;
+        const clientY = e.clientY || e.touches[0].clientY;
+
+        startX = clientX - cardX;
+        startY = clientY - cardY;
+
+        lastX = clientX;
+        lastY = clientY;
+
+        document.addEventListener("mousemove", onDrag);
+        document.addEventListener("touchmove", onDrag, { passive: false });
+        document.addEventListener("mouseup", endDrag);
+        document.addEventListener("touchend", endDrag);
+      }
+
+      function onDrag(e) {
+        if (!isDragging) return;
+        if (e.cancelable) e.preventDefault();
+
+        const clientX = e.clientX || e.touches[0].clientX;
+        const clientY = e.clientY || e.touches[0].clientY;
+
+        cardX = clientX - startX;
+        cardY = clientY - startY;
+
+        velX = clientX - lastX;
+        velY = clientY - lastY;
+
+        lastX = clientX;
+        lastY = clientY;
+
+        gsap.to(draggableCard, {
+          x: cardX,
+          y: cardY,
+          rotationY: velX * 0.65,
+          rotationX: -velY * 0.65,
+          transformPerspective: 1000,
+          duration: 0.1,
+          ease: "power1.out",
+        });
+      }
+
+      function endDrag() {
+        isDragging = false;
+        document.removeEventListener("mousemove", onDrag);
+        document.removeEventListener("touchmove", onDrag);
+        document.removeEventListener("mouseup", endDrag);
+        document.removeEventListener("touchend", endDrag);
+
+        gsap.to(draggableCard, {
+          rotationY: 0,
+          rotationX: 0,
+          duration: 0.8,
+          ease: "elastic.out(1, 0.4)",
+        });
+      }
+
+      // --- CHROME GLASSMOPHIC FLOATING VIDEO REVEAL SYSTEM ---
+      const revealItems = document.querySelectorAll(".reveal-item");
+      const floatingCard = document.getElementById("floating-reveal-card");
+      const floatingVideo = document.getElementById("floating-reveal-video");
+
+      revealItems.forEach((item) => {
+        item.addEventListener("mouseenter", (e) => {
+          const videoSrc = item.getAttribute("data-video");
+          if (videoSrc) {
+            floatingVideo.src = videoSrc;
+            floatingVideo
+              .play()
+              .catch((err) =>
+                console.log("Direct loop play pending interaction"),
+              );
+
+            gsap.to(floatingCard, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.4,
+              ease: "power2.out",
+            });
+          }
+        });
+
+        item.addEventListener("mousemove", (e) => {
+          gsap.to(floatingCard, {
+            x: e.clientX + 24,
+            y: e.clientY - 160,
+            duration: 0.2,
+            ease: "power2.out",
+          });
+        });
+
+        item.addEventListener("mouseleave", () => {
+          gsap.to(floatingCard, {
+            opacity: 0,
+            scale: 0.75,
+            duration: 0.3,
+            ease: "power2.in",
+            onComplete: () => {
+              floatingVideo.pause();
+              floatingVideo.src = "";
+            },
+          });
+        });
+      });
+
+      // --- INTERACTIVE ATELIER (CHOGAN SCENT MATCH) ---
+      const questions = [
+        {
+          title: "What is your ideal atmosphere?",
+          options: [
+            { text: "Earthy, minimal, botanical", value: "earthy" },
+            { text: "Linen, warm sunrise coffee", value: "clean" },
+            { text: "Heavy club, gold trays, smoke", value: "luxury" },
+          ],
+        },
+        {
+          title: "Select your active strength level",
+          options: [
+            { text: "Light, refreshing, citrus", value: "fresh" },
+            { text: "Bold, intense, woody", value: "deep" },
+            { text: "Sweet, velvet, cherry liqueur", value: "sweet" },
+          ],
+        },
+        {
+          title: "What impression do you want to project?",
+          options: [
+            { text: "Discipline, silent power", value: "discipline" },
+            { text: "Feminine, sweet, elegant", value: "feminine" },
+            { text: "Modern tech, sharp, unique", value: "modern" },
+          ],
+        },
+      ];
+
+      let currentQuestionIdx = 0;
+      let collectedAnswers = [];
+
+      function renderQuestion() {
+        const titleEl = document.getElementById("quest-title");
+        const optionsEl = document.getElementById("quest-options");
+        const progressEl = document.getElementById("quest-progress");
+
+        if (!progressEl || !titleEl || !optionsEl) return;
+
+        progressEl.textContent = `QUESTION 01 // 03`;
+        titleEl.textContent = questions[currentQuestionIdx].title;
+        optionsEl.innerHTML = "";
+
+        questions[currentQuestionIdx].options.forEach((opt, idx) => {
+          const button = document.createElement("button");
+          button.className =
+            "w-full text-left p-4 border border-luxury-border hover:border-luxury-dark rounded-xl font-space text-[11px] uppercase tracking-wider hover:bg-luxury-card/30 transition-all";
+          button.textContent = `[ 0${idx + 1} ] ${opt.text}`;
+          button.onclick = () => selectOption(opt.value);
+          optionsEl.appendChild(button);
+        });
+      }
+
+      function selectOption(val) {
+        collectedAnswers.push(val);
+        if (currentQuestionIdx < 2) {
+          currentQuestionIdx++;
+          renderQuestion();
+        } else {
+          showMatchingResult();
+        }
+      }
+
+      function showMatchingResult() {
+        const cardEl = document.getElementById("quest-card");
+        let recommendation = "";
+        let description = "";
+
+        if (
+          collectedAnswers.includes("luxury") ||
+          collectedAnswers.includes("sweet")
+        ) {
+          recommendation = "Chogan 125 // Inspired by Baccarat Rouge 540";
+          description =
+            "An opulent, highly sophisticated blend of amber, jasmine, and warm resins. Perfect for making a luxurious impression.";
+        } else if (
+          collectedAnswers.includes("earthy") ||
+          collectedAnswers.includes("deep")
+        ) {
+          recommendation = "Chogan 083 // Inspired by Lost Cherry";
+          description =
+            "Bold, bitter cherry combined with almond and velvety woody tones. Fits active discipline and high-end aesthetic.";
+        } else {
+          recommendation = "Chogan 121 // Inspired by Fleur Narcotique";
+          description =
+            "Fresh, airy peach, peony, and mineral wood. A clean, sophisticated second-skin scent.";
+        }
+
+        cardEl.innerHTML = `
+                <div class="space-y-6 text-center py-8">
+                    <div class="text-[9px] font-space text-luxury-accent uppercase tracking-widest">[ MATCH COMPLETE ]</div>
+                    <div class="w-16 h-16 rounded-full border border-luxury-accent/30 bg-luxury-accent/10 text-luxury-accent flex items-center justify-center mx-auto text-lg">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="font-syne text-2xl font-black uppercase text-luxury-accent">${recommendation}</h3>
+                    <p class="font-sans text-xs text-luxury-textMuted leading-relaxed max-w-sm mx-auto">${description}</p>
+                    <button onclick="resetAtelier()" class="px-8 py-3 border border-luxury-dark hover:bg-luxury-dark hover:text-luxury-bg rounded-full font-space text-[10px] uppercase tracking-widest font-bold transition-all">Restart Matching</button>
+                </div>
+            `;
+      }
+
+      function resetAtelier() {
+        currentQuestionIdx = 0;
+        collectedAnswers = [];
+        const wizard = document.getElementById("quest-card");
+        wizard.outerHTML = `
+                <div class="md:col-span-7 p-6 border border-luxury-border rounded-2xl bg-luxury-bg/50 backdrop-blur-sm space-y-6" id="quest-card">
+                    <div class="flex justify-between items-center text-[9px] font-space text-luxury-textMuted tracking-widest">
+                        <span id="quest-progress">QUESTION 01 // 03</span>
+                        <span class="text-luxury-accent">[ MATCH_INIT ]</span>
+                    </div>
+                    <div class="space-y-4" id="quest-body">
+                        <h4 class="font-syne text-lg font-bold uppercase tracking-tight" id="quest-title">What is your ideal atmosphere?</h4>
+                        <div class="grid grid-cols-1 gap-2" id="quest-options"></div>
+                    </div>
+                </div>
+            `;
+        renderQuestion();
+      }
+
+      renderQuestion();
+
+      // --- FORM SUBMIT NOTIFICATION SYSTEM ---
+      const notifBox = document.getElementById("notification-box");
+      const notifTitle = document.getElementById("notif-title");
+      const notifDesc = document.getElementById("notif-desc");
+
+      function triggerNotification(title, desc) {
+        notifTitle.textContent = title;
+        notifDesc.textContent = desc;
+
+        gsap
+          .timeline()
+          .to(notifBox, {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            pointerEvents: "auto",
+          })
+          .delay(4)
+          .to(notifBox, {
+            y: 100,
+            opacity: 0,
+            duration: 0.5,
+            pointerEvents: "none",
+          });
+      }
+
+      function handleInquirySubmit(event) {
+        event.preventDefault();
+        event.target.reset();
+        triggerNotification(
+          "INQUIRY DELIVERED //",
+          "Your project brief has been received. Let's build something exceptional soon.",
+        );
+      }
+    </script>
+  </body>
+</html>
