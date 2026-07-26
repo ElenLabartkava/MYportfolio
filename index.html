@@ -824,6 +824,50 @@
                   >[ waterfall // nature ]</span
                 >
               </div>
+
+              <!-- List Item 7 -->
+              <div
+                class="reveal-item py-6 sm:py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center group cursor-pointer w-full"
+                onclick="activateIphoneScreen('video7')"
+              >
+                <div class="flex items-center gap-4 sm:gap-6 max-w-full">
+                  <span
+                    class="font-serif text-base sm:text-lg italic text-luxury-textMuted group-hover:text-luxury-accent transition duration-300"
+                    >07</span
+                  >
+                  <h3
+                    class="font-syne text-xl sm:text-2xl md:text-3xl uppercase tracking-tight group-hover:translate-x-2 sm:group-hover:translate-x-4 transition-transform duration-300 break-words max-w-[85%]"
+                  >
+                    OLFAZETA BUSINESS LUXURY
+                  </h3>
+                </div>
+                <span
+                  class="font-space text-[9px] sm:text-[10px] uppercase tracking-widest text-luxury-textMuted group-hover:text-luxury-accent transition mt-1 sm:mt-0 whitespace-nowrap"
+                  >[ EDITORIAL // STYLE ]</span
+                >
+              </div>
+
+              <!-- List Item 8 -->
+              <div
+                class="reveal-item py-6 sm:py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center group cursor-pointer w-full"
+                onclick="activateIphoneScreen('video8')"
+              >
+                <div class="flex items-center gap-4 sm:gap-6 max-w-full">
+                  <span
+                    class="font-serif text-base sm:text-lg italic text-luxury-textMuted group-hover:text-luxury-accent transition duration-300"
+                    >08</span
+                  >
+                  <h3
+                    class="font-syne text-xl sm:text-2xl md:text-3xl uppercase tracking-tight group-hover:translate-x-2 sm:group-hover:translate-x-4 transition-transform duration-300 break-words max-w-[85%]"
+                  >
+                    SUMMER SWIMWEAR
+                  </h3>
+                </div>
+                <span
+                  class="font-space text-[9px] sm:text-[10px] uppercase tracking-widest text-luxury-textMuted group-hover:text-luxury-accent transition mt-1 sm:mt-0 whitespace-nowrap"
+                  >[ SWIMWEAR // SUMMER ]</span
+                >
+              </div>
             </div>
 
             <!-- Right: Real-time iPhone Showroom Mock -->
@@ -1795,6 +1839,8 @@
           video4: "video/lululemon.mp4",
           video5: "video/souna.mp4",
           video6: "video/sheinVideo.mp4",
+          video7: "video/bussineswoment2.mp4",
+          video8: "video/swimsuit.mp4",
         },
 
         covers: {
@@ -1819,6 +1865,8 @@
       revealItemsList[3].setAttribute("data-video", ELENE_CONFIG.videos.video4);
       revealItemsList[4].setAttribute("data-video", ELENE_CONFIG.videos.video5);
       revealItemsList[5].setAttribute("data-video", ELENE_CONFIG.videos.video6);
+      revealItemsList[6].setAttribute("data-video", ELENE_CONFIG.videos.video7);
+      revealItemsList[6].setAttribute("data-video", ELENE_CONFIG.videos.video8);
 
       // ==========================================
       // 📱 INTERACTIVE IPHONE SHOWROOM CONTROLLER
@@ -1836,6 +1884,7 @@
           video4: "[ LULULEMON TEXTURE ]",
           video5: "[ WELLNESS RECOVERY ]",
           video6: "[ WATERFALL NATURE ]",
+          video7: "[ EDITORIAL  STYLE ]",
         };
 
         iphonePlayer.setAttribute("controls", "controls");
